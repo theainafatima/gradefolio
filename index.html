@@ -215,7 +215,7 @@ const convert=d=>{if(!d||!Array.isArray(d.s)||!Array.isArray(d.c))return null;
   if(d.s.some(x=>!blank(x.m)||!blank(x.n))){const n={q:0,g:'',h:'',s:d.s.map(x=>sub(x.n,x.m,x.c))},r=calc(n),i=out.findIndex(x=>x.g===r.v.toFixed(2)&&+x.h===r.h);i<0?out.push(n):out[i]=n}
   return out.length?{...base(),ex:false,sems:out,cur:out.length-1}:null};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const start=d=>{const l=read(KEY),n=isNew(d)?d:isNew(l)?l:convert(d)||convert(read(OLD));st={...base(),...n};draw()};
+const start=d=>{const l=read(KEY),n=isNew(d)?d:isNew(l)?l:convert(d)||convert(read(OLD));st={...base(),...n};if(st.ex)st.sems=sample();draw()};
 let w=0;const ro=new ResizeObserver(()=>{const n=$('perf').clientWidth;if(n&&n!==w){w=n;perf()}});ro.observe($('perf'));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
