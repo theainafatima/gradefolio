@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -133,8 +133,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),blank=v=>
 const THEMES={'Pastel Dream':['#DCCEF4','#F6CDDB','#CFE3FA','#FBE9B7','#CDEBDC','#FAF9FC'],'Lavender':['#D2C2EE','#EFCBE6','#D0D8F8','#FBE0D2','#CFE9E9','#FAF8FE'],'Blush':['#F6CDDB','#E0D2F5','#FBD9C8','#FBE9B7','#D0E3F7','#FEF9FA'],'Ocean Blue':['#BDD7F2','#DCD3F6','#C6E8E6','#FBE9B7','#F6D2DE','#F7FAFE'],'Peach':['#F9CDB9','#F6CDDB','#F5E3AE','#CBE7D9','#E1D3F5','#FFFAF6'],'Sage':['#C9E2CE','#F4CEDB','#F5E9B4','#CFE0F5','#DDD0F2','#F9FBF8']};
 const SCALE=[[90,'A+','90 and above','4.00',1],[80,'A','80–89','4.00',2],[75,'B+','75–79','3.50–3.90',3],[70,'B','70–74','3.00–3.40',4],[65,'C+','65–69','2.50–2.90',5],[60,'C','60–64','2.00–2.40',0],[55,'D+','55–59','1.50–1.90',0],[50,'D','50–54','1.00–1.40',0],[-1,'F','Below 50','0.00',0]];
 const sub=(n='',m='',c=3)=>({n,m:String(m),c:String(c)}),sem=()=>({q:0,g:'',h:'',s:Array.from({length:5},()=>sub())});
-const sample=()=>[[['Introduction to Psychology',88],['Functional English',78],['Islamic Studies',91],['Quantitative Reasoning',76],['Computer Skills',85],['Sociology',83]],[['Schools of Psychology',86],['Academic Writing',84],['Pakistan Studies',92],['Statistics',79],['Biology',90],['Philosophy',82]],[['Cognitive Psychology',93],['Social Psychology',91],['Research Methods',87],['Personality Theories',84],['Developmental Psychology',90],['Communication Skills',88]]].map(a=>({q:0,g:'',h:'',s:a.map(x=>sub(...x))}));
-const base=()=>({v:2,ex:true,view:'home',cur:0,bar:-1,total:'144',theme:'Pastel Dream',mode:'auto',sems:sample()});
+const sample=()=>[[['Introduction to Psychology',74],['Functional English',68],['Islamic Studies',81],['Quantitative Reasoning',63],['Computer Skills',77],['Sociology',71]],[['Schools of Psychology',76],['Academic Writing',72],['Pakistan Studies',83],['Statistics',66],['Biology',75],['Philosophy',73]],[['Cognitive Psychology',82],['Social Psychology',78],['Research Methods',69],['Personality Theories',76],['Developmental Psychology',91],['Communication Skills',74]]].map(a=>({q:0,g:'',h:'',s:a.map(x=>sub(...x))}));
+const base=()=>({v:2,ex:true,view:'home',cur:0,bar:-1,total:'144',theme:'Pastel Dream',mode:'light',sems:sample()});
 let st=base(),old=null;
 const grade=raw=>{const m=Math.floor(raw+.5),r=SCALE.find(x=>m>=x[0]);return{p:m>=80?4:m>=50?(m-40)/10:0,l:r[1],c:r[4]}};
 const calc=s=>{let q=0,h=0,done=0;
