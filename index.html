@@ -143,7 +143,7 @@ const calc=s=>{let q=0,h=0,done=0;
   const rows=s.s.map(r=>{if(blank(r.m))return{};const m=num(r.m);if(!(m>=0&&m<=100))return{e:'Marks must be between 0 and 100.'};const g=grade(m);q+=g.p*r.c;h+=+r.c;if(g.l!=='F')done+=+r.c;return{...g,m,n:r.n}});
   return{q,h,done,rows,v:h?q/h:0}};
 const all=()=>{let q=0,h=0,done=0;const a=st.sems.map((s,i)=>{const r=calc(s);q+=r.q;h+=r.h;done+=r.done;return{...r,i,cg:h?q/h:0}});return{a,done,h,v:h?q/h:0}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}window.claude?.hot?.snapshot?.(()=>st)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}window.claude?.hot?.snapshot?.(()=>st);window.GF?.onsave?.()};
 const ic=n=>`<svg class="ic"><use href="#${n}"/></svg>`,gc=i=>i%5+1;
 
 function look(){const t=THEMES[st.theme]||THEMES['Pastel Dream'],r=document.documentElement;t.slice(0,5).forEach((c,i)=>r.style.setProperty('--c'+(i+1),c));r.style.setProperty('--page',t[5]);
@@ -209,6 +209,7 @@ $('addsem').onclick=()=>{dirty();st.sems.push(sem());st.cur=st.sems.length-1;edi
 $('delsem').onclick=()=>{dirty();keep(`Semester ${st.cur+1} removed`);st.sems.splice(st.cur,1);draw();scrollTo(0,0)};
 $('ubtn').onclick=()=>{st.sems=JSON.parse(old);$('undo').hidden=true;draw()};
 
+window.GF={st:()=>st,calc,go,reset(p){st={...st,ex:!p,sems:p&&p.sems.length?p.sems:p?[sem()]:sample(),total:p?p.total:'144',cur:0,bar:-1};$('undo').hidden=true;draw()}};
 const isNew=d=>d&&d.v===2&&Array.isArray(d.sems)&&d.sems.length;
 const convert=d=>{if(!d||!Array.isArray(d.s)||!Array.isArray(d.c))return null;
   const out=d.c.filter(x=>!blank(x.g)||!blank(x.c)).map(x=>({...sem(),q:1,g:String(x.g),h:String(x.c)}));
@@ -220,5 +221,6 @@ let w=0;const ro=new ResizeObserver(()=>{const n=$('perf').clientWidth;if(n&&n!=
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
+<script src="cloud.js" defer></script>
 </body>
 </html>
