@@ -1,0 +1,24 @@
+{
+  "name": "Gradefolio",
+  "short_name": "Gradefolio",
+  "description": "Unofficial GPA dashboard for NUML BS students",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9FC",
+  "theme_color": "#DCCEF4",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
